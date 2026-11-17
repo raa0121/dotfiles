@@ -276,3 +276,13 @@ on_ft = 'fluentd'
 repo = 'yuratomo/w3m.vim'
 on_cmd = ['W3m', 'W3mTab']
 if = '''executable('w3m')'''
+
+[[plugins]]
+repo = 'raa0121/goda-preview.vim'
+on_ft = ['markdown', 'rst', 'textile', 'asciidoc', 'asciidoctor']
+hook_post_update = 'call goda_preview#build()'
+on_cmd = ['GodaPreviewBuild']
+hook_add = '''
+" let g:goda_preview#custom_css_path = '~/dotfiles/preview.css'
+" let g:goda_preview#plantuml_server = 'http://localhost:8080'
+'''
