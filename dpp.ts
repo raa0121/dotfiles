@@ -2,37 +2,29 @@ import {
   ContextBuilder,
   ExtOptions,
   Plugin,
-} from "jsr:@shougo/dpp-vim@~4.1.0/types";
+} from "@shougo/dpp-vim/types";
 import {
   BaseConfig,
   type ConfigReturn,
   type MultipleHook,
-} from "jsr:@shougo/dpp-vim@~4.1.0/config";
-import { Protocol } from "jsr:@shougo/dpp-vim@~4.1.0/protocol";
-import { mergeFtplugins } from "jsr:@shougo/dpp-vim@~4.1.0/utils";
+} from "@shougo/dpp-vim/config";
+import { Protocol } from "@shougo/dpp-vim/protocol";
+import { mergeFtplugins } from "@shougo/dpp-vim/utils";
 
 import type {
   Ext as LazyExt,
   LazyMakeStateResult,
   Params as LazyParams,
-} from "jsr:@shougo/dpp-ext-lazy@~1.5.0";
-import type {
-  Ext as LocalExt,
-  Params as LocalParams,
-} from "jsr:@shougo/dpp-ext-local@~1.3.0";
-import type {
-  Ext as PackspecExt,
-  Params as PackspecParams,
-} from "jsr:@shougo/dpp-ext-packspec@~1.3.0";
+} from "@shougo/dpp-ext-lazy";
 import type {
   Ext as TomlExt,
   Params as TomlParams,
-} from "jsr:@shougo/dpp-ext-toml@~1.3.0";
+} from "@shougo/dpp-ext-toml";
 
-import type { Denops } from "jsr:@denops/std@~7.4.0";
-import * as fn from "jsr:@denops/std@~7.4.0/function";
-import * as vars from "jsr:@denops/std/variable";
-import { expandGlob } from "jsr:@std/fs@~1.0.0/expand-glob";
+import type { Denops } from "@denops/std";
+import * as fn from "@denops/std/function";
+import * as vars from "@denops/std/variable";
+import { expandGlob } from "@std/fs/expand-glob";
 
 export class Config extends BaseConfig {
   override async config(args: {
@@ -46,7 +38,7 @@ export class Config extends BaseConfig {
         installer: {
           checkDiff: true,
           logFilePath: await fn.expand(args.denops, '~/.cache/dpp/installer-log.txt'),
-          githubAPIToken: vars.g.get(args.denops, 'dein#install_github_api_token'),
+          githubAPIToken: vars.g.get(args.denops, 'github_api_token'),
         },
       },
       protocols: ["git"],
@@ -58,7 +50,7 @@ export class Config extends BaseConfig {
       Protocol
     >;
     const recordPlugins: Record<string, Plugin> = {};
-    const ftplugins: Record<string, Plugin> = {};
+    const ftplugins: Record<string, string> = {};
     const hooksFiles: string[] = [];
     let multipleHooks: MultipleHook[] = [];
 
@@ -117,7 +109,7 @@ export class Config extends BaseConfig {
       LazyParams,
     ] = await args.denops.dispatcher.getExt(
       "lazy",
-    ) as [LazyExt | undefined, ExtOptions, PackspecParams];
+    ) as [LazyExt | undefined, ExtOptions, LazyParams];
     let lazyResult: LazyMakeStateResult | undefined = undefined;
     if (lazyExt) {
       const action = lazyExt.actions.makeState;
@@ -137,12 +129,21 @@ export class Config extends BaseConfig {
     for await (const file of expandGlob(`${BASE_DIR}/*`)) {
       checkFiles.push(file.path);
     }
+    const groups = {
+      ddc: {
+        on_source: "ddc.vim",
+      },
+      ddu: {
+        on_source: "ddu.vim",
+      },
+    };
 
     return {
       checkFiles,
       ftplugins,
       hooksFiles,
       multipleHooks,
+      groups,
       plugins: lazyResult?.plugins ?? [],
       stateLines: lazyResult?.stateLines ?? [],
     };

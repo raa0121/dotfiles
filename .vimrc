@@ -91,8 +91,10 @@ endif
 
 filetype off
 
+let $BASE_DIR = '~/dotfiles'->expand()
+
 " プラグインが実際にインストールされるディレクトリ
-let s:dpp_dir = '~/.cache/dpp'
+let s:dpp_dir = '~/.cache/dpp'->expand()
 " dpp.vim の 依存をインストール
 let s:dpp_plugins = [
   \ 'Shougo/dpp.vim',
@@ -100,9 +102,10 @@ let s:dpp_plugins = [
   \ 'Shougo/dpp-ext-lazy',
   \ 'Shougo/dpp-ext-toml',
   \ 'Shougo/dpp-protocol-git',
+  \ 'Shougo/goda.vim',
   \ 'vim-denops/denops.vim',
   \ ]
-let g:denops_server_addr = '127.0.0.1:32123'
+"let g:denops_server_addr = '127.0.0.1:32123'
 for s:plugin in s:dpp_plugins->filter({_, val -> &runtimepath !~# '/' .. val->fnamemodify(':t')})
   let s:dir = expand(s:dpp_dir .. '/repos/github.com/' .. s:plugin)
   if !(s:dir->isdirectory())
@@ -115,7 +118,7 @@ endfor
 if dpp#min#load_state(expand(s:dpp_dir))
   augroup dpp-load
     autocmd!
-    autocmd User DenopsReady call dpp#make_state(s:dpp_dir, expand('~/dotfiles/dpp.ts'))
+    autocmd User DenopsReady call dpp#make_state(expand(s:dpp_dir), expand('~/dotfiles/dpp.ts'))
   augroup END
 else
   augroup dpp-load
