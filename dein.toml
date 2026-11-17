@@ -1,4 +1,17 @@
 [[plugins]]
+repo = 'Shougo/goda-pm.vim'
+if = "g:plugin_manager ==# 'goda-pm'"
+hook_post_update = 'call goda_pm#build()'
+
+[[plugins]]
+repo = 'Shougo/goda-pm-ext-lazy.vim'
+if = "g:plugin_manager ==# 'goda-pm'"
+hook_post_update = 'call goda_pm#build()'
+
+[[plugins]]
+repo = 'Shougo/goda.vim'
+
+[[plugins]]
 repo = 'Aixile/tjs.vim'
 
 [[plugins]]

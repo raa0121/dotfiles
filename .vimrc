@@ -95,7 +95,46 @@ let $BASE_DIR = '~/dotfiles'->expand()
 
 " 'ddc' or 'goda-cmp'。toml の if で使うので、変えたら state を作り直す必要がある
 let g:completion_engine = get(g:, 'completion_engine', 'goda-cmp')
+" 'goda-pm' or 'dpp'。こちらも toml の if で使う
+let g:plugin_manager = get(g:, 'plugin_manager', 'goda-pm')
 
+if g:plugin_manager ==# 'goda-pm'
+  let s:pm_dir = '~/.cache/goda-pm'->expand()
+  let g:goda_pm#config_dir = $BASE_DIR .. '/goda-pm-config'
+  for s:plugin in ['Shougo/goda-pm.vim', 'Shougo/goda.vim', 'Shougo/goda-pm-ext-lazy.vim']
+    let s:dir = s:pm_dir .. '/repos/github.com/' .. s:plugin
+    if !(s:dir->isdirectory())
+      execute '!git clone https://github.com/' .. s:plugin s:dir
+    endif
+  endfor
+
+  execute 'set runtimepath^=' .. s:pm_dir .. '/repos/github.com/Shougo/goda-pm.vim'
+  if s:pm_dir->goda_pm#min#load_state()
+    " state を作るときだけ要る。state があれば state が runtimepath に入れる
+    execute 'set runtimepath^=' .. s:pm_dir .. '/repos/github.com/Shougo/goda.vim'
+    execute 'set runtimepath^=' .. s:pm_dir .. '/repos/github.com/Shougo/goda-pm-ext-lazy.vim'
+    augroup goda-pm-load
+      autocmd!
+      autocmd VimEnter * ++once call goda_pm#make_state(s:pm_dir)
+    augroup END
+  else
+    augroup goda-pm-load
+      autocmd!
+      autocmd BufWritePost *.lua,*.vim,*.toml,*.go,go.mod,vimrc,.vimrc
+          \ : if !goda_pm#check_files()->empty()
+          \ |   call goda_pm#make_state()
+          \ | endif
+    augroup END
+  endif
+
+  augroup goda-pm-load-after
+    autocmd!
+    autocmd User GodaPm:makeStatePost
+      \ : echohl WarningMsg
+      \ | echomsg 'goda_pm#make_state() is done; restart Vim'
+      \ | echohl NONE
+  augroup END
+else
 " プラグインが実際にインストールされるディレクトリ
 let s:dpp_dir = '~/.cache/dpp'->expand()
 " dpp.vim の 依存をインストール
@@ -138,6 +177,7 @@ augroup dpp-load-after
       \ | echomsg 'dpp make_state() is done'
       \ | echohl NONE
 augroup END
+endif
 
 filetype plugin indent on
 syntax enable
