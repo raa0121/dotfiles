@@ -4,6 +4,7 @@ group = 'ddc'
 
 [[plugins]]
 repo = 'Shougo/ddc.vim'
+if = "g:completion_engine ==# 'ddc'"
 rev = 'import-map'
 depends = 'denops.vim'
 on_event = ['InsertEnter', 'CursorHold']
@@ -11,6 +12,23 @@ hooks_file = '$BASE_DIR/ddc.vim'
 hook_post_update = '''
 call ddc#set_static_import_path()
 '''
+
+[[plugins]]
+repo = 'Shougo/goda-cmp.vim'
+if = "g:completion_engine ==# 'goda-cmp'"
+depends = ['pum.vim', 'goda-cmp-ui-pum.vim', 'goda-cmp-ui-inline.vim']
+on_event = ['InsertEnter', 'CursorHold']
+on_func = 'goda_cmp#'
+hooks_file = '$BASE_DIR/goda-cmp.vim'
+hook_post_update = 'call goda_cmp#build()'
+
+[[plugins]]
+repo = 'Shougo/goda-cmp-ui-pum.vim'
+if = "g:completion_engine ==# 'goda-cmp'"
+
+[[plugins]]
+repo = 'Shougo/goda-cmp-ui-inline.vim'
+if = "g:completion_engine ==# 'goda-cmp'"
 
 [[plugins]]
 repo = 'Shougo/ddc-filter-matcher_head'
@@ -75,6 +93,7 @@ group = 'ddc'
 
 [[plugins]]
 repo = 'Shougo/neco-vim'
+if = "g:completion_engine ==# 'ddc'"
 on_ft = ['vim', 'toml', 'markdown']
 depends = 'ddc'
 hook_source = '''

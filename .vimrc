@@ -93,6 +93,9 @@ filetype off
 
 let $BASE_DIR = '~/dotfiles'->expand()
 
+" 'ddc' or 'goda-cmp'。toml の if で使うので、変えたら state を作り直す必要がある
+let g:completion_engine = get(g:, 'completion_engine', 'goda-cmp')
+
 " プラグインが実際にインストールされるディレクトリ
 let s:dpp_dir = '~/.cache/dpp'->expand()
 " dpp.vim の 依存をインストール
