@@ -1,0 +1,33 @@
+# AppWrapper (https://github.com/raa0121/AppWrapper) reads this as
+# %USERPROFILE%\AppWrapper\config.toml. The values are not expanded, so
+# PATH has GOROOT written out.
+
+[Cmd.gvim]
+# A full path: a wrapper named gvim.exe on PATH would find itself.
+Command = 'C:\msys64\mingw64\bin\gvim.exe'
+
+[Cmd.gvim.Env]
+HOME = 'C:\msys64\home\raa0121'
+VIM = 'C:\msys64\mingw64\share\vim'
+VIMRUNTIME = 'C:\msys64\mingw64\share\vim\runtime'
+GOROOT = 'C:\Users\raa0121\sdk\go1.27.4'
+GOPATH = 'C:\msys64\home\raa0121\go'
+ANDROID_SDK_HOME = 'D:\android-sdk'
+ANDROID_HOME = 'D:\android-sdk'
+LESSCHARSET = 'utf-8'
+LANG = 'ja_JP.UTF-8'
+PATH = 'C:\Users\raa0121\sdk\go1.27.4\bin;D:\Git\bin;C:\Users\raa0121\.deno\bin;F:\Java\jdk1.8.0_151\bin;C:\sbt\bin;C:\Users\raa0121\.cargo\bin;C:\nodejs\16.17.0;C:\msys64\home\raa0121\bin;C:\msys64\mingw64\bin;C:\msys64\usr\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\Program Files\PowerShell\7;C:\Windows\System32\WindowsPowerShell\v1.0'
+
+[Cmd.goneovim]
+Command = 'D:\nvim\bin\goneovim.exe'
+Args = ['--nvim=D:\nvim\bin\nvim']
+
+[Cmd.goneovim.Env]
+HOME = 'C:\msys64\home\raa0121'
+GOROOT = 'C:\Users\raa0121\sdk\go1.27.4'
+GOPATH = 'C:\msys64\home\raa0121\go'
+ANDROID_SDK_HOME = 'D:\android-sdk'
+ANDROID_HOME = 'D:\android-sdk'
+LESSCHARSET = 'utf-8'
+LANG = 'ja_JP.UTF-8'
+PATH = 'C:\Users\raa0121\sdk\go1.27.4\bin;D:\Git\bin;C:\Users\raa0121\.deno\bin;F:\Java\jdk1.8.0_151\bin;C:\sbt\bin;C:\Users\raa0121\.cargo\bin;C:\nodejs\16.17.0;C:\msys64\home\raa0121\bin;C:\msys64\mingw64\bin;C:\msys64\usr\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\Program Files\PowerShell\7;C:\Windows\System32\WindowsPowerShell\v1.0'
