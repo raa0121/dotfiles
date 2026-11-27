@@ -286,3 +286,13 @@ hook_add = '''
 " let g:goda_preview#custom_css_path = '~/dotfiles/preview.css'
 " let g:goda_preview#plantuml_server = 'http://localhost:8080'
 '''
+
+[[plugins]]
+repo = 'raa0121/goda-voicevox.vim'
+hook_post_update = 'call goda_voicevox#build()'
+on_cmd = ['GodaVoicevoxSpeak', 'GodaVoicevoxSpeakBuffer', 'GodaVoicevoxStop', 'GodaVoicevoxSave', 'GodaVoicevoxSpeaker', 'GodaVoicevoxBuild']
+on_map = {nx = '<Plug>(goda-voicevox-speak)', n = ['<Plug>(goda-voicevox-speak-buffer)', '<Plug>(goda-voicevox-stop)']}
+hook_add = '''
+let g:goda_voicevox#follow = 1
+let g:goda_voicevox#dir = '~/build/voicevox_core'
+'''
