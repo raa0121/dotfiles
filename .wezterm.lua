@@ -3,6 +3,15 @@ local mykeys = {}
 local envs = {}
 local launch_menu = {}
 
+local home_dir = os.getenv("USERPROFILE")
+local path = os.getenv("PATH")
+
+local cmd = {
+  label = 'cmd',
+  args = { 'cmd.exe' },
+  set_environment_variables = { PATH = home_dir .. '\\Sdk\\go1.26.0\\bin;D:\\Program\\WezTerm;' .. home_dir .. '\\.local\\bin;' .. path }
+}
+
 local my_default_prog = {"bash", "-i", "-l"}
 if wezterm.target_triple == 'x86_64-pc-windows-msvc' then
   my_default_prog = {"C:\\msys64\\usr\\bin\\bash.exe", "-i", "-l"}
@@ -11,10 +20,7 @@ if wezterm.target_triple == 'x86_64-pc-windows-msvc' then
   }
 end
 
-table.insert(launch_menu, {
-  label = 'cmd',
-  args = { 'cmd.exe' }
-})
+table.insert(launch_menu, cmd)
 
 table.insert(mykeys, {
   key = "l",
@@ -47,6 +53,45 @@ table.insert(mykeys, {
   mods = "LEADER",
   action="ActivateCopyMode"
 })
+
+table.insert(mykeys, {
+  key = ',',
+  mods = "LEADER",
+  action = wezterm.action_callback(
+    function(window, pane)
+      window:perform_action(wezterm.action.SplitVertical (
+        launch(pane)
+      ),
+      pane)
+    end)
+})
+
+table.insert(mykeys, {
+  key = ".",
+  mods = "LEADER",
+  action = wezterm.action_callback(function(window, pane)
+    window:perform_action(wezterm.action.SplitHorizontal (
+      launch(pane)
+    ), pane)
+  end)
+})
+
+function basename(s)
+  return string.gsub(s, '(.*[/\\])(.*)', '%2')
+end
+
+function launch(pane)
+  -- nil for a pane whose process WezTerm cannot see, such as one in a
+  -- mux domain.
+  local process_name = pane:get_foreground_process_name()
+  if process_name and basename(process_name) == "cmd.exe" then
+    return cmd
+  elseif pane:get_domain_name() ~= "" or not process_name then
+    return { domain = 'CurrentPaneDomain', cwd = '~' }
+  else
+    return { args = { process_name } }
+  end
+end
 
 return {
   font = wezterm.font("Cica"),
