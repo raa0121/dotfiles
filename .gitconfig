@@ -1,3 +1,5 @@
 [user]
 	email = raa0121@gmail.com
 	name = raa0121
+[core]
+	autocrlf = input
