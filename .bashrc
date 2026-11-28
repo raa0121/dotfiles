@@ -22,7 +22,7 @@ case $host in
   "nakako")   color="31";;
   "yumeko")   color="32";;
 esac
-
+[[ -f /usr/share/git/git-prompt.sh ]] && . /usr/share/git/git-prompt.sh
 PS1='\[\033[35m\]\t\[\033[m\]-\[\033[36m\]\u\[\033[m\]@\[\033[${color}m\]\h:\[\033[33;1m\]\w\[\033[m\]\[\033[31m\]$(__git_ps1)\[\033[00m\]\$ '
 [[ -z $USER ]] && export USER=$USERNAME
 
