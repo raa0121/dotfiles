@@ -76,6 +76,21 @@ table.insert(mykeys, {
   end)
 })
 
+-- shiroa daemons: attach/detach the persistent mux domain (added 2026-11-12)
+-- LEADER (Ctrl+b) + a: attach "mux" and show its panes (e.g. the goreman tab)
+-- LEADER (Ctrl+b) + d: detach "mux"; its panes keep running in wezterm-mux-server
+table.insert(mykeys, {
+  key = "a",
+  mods = "LEADER",
+  action = wezterm.action.AttachDomain 'mux'
+})
+
+table.insert(mykeys, {
+  key = "d",
+  mods = "LEADER",
+  action = wezterm.action.DetachDomain { DomainName = 'mux' }
+})
+
 function basename(s)
   return string.gsub(s, '(.*[/\\])(.*)', '%2')
 end
@@ -108,5 +123,12 @@ return {
   leader = { key = "b", mods = "CTRL", timeout_milliseconds = 1000 },
   keys = mykeys,
   launch_menu = launch_menu,
-  set_environment_variables = envs
+  set_environment_variables = envs,
+  -- shiroa daemons: persistent multiplexer domain for start-daemons-here.ps1
+  -- Panes spawned into "mux" are owned by wezterm-mux-server, so closing
+  -- the window detaches them instead of killing them. No
+  -- default_gui_startup_args on purpose: normal launches stay local.
+  unix_domains = {
+    { name = 'mux' }
+  }
 }
