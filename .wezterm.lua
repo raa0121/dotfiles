@@ -103,6 +103,10 @@ function launch(pane)
     return cmd
   elseif pane:get_domain_name() ~= "local" or not process_name then
     return { domain = 'CurrentPaneDomain', cwd = '~' }
+  elseif basename(process_name) == "bash.exe" then
+    -- The process name has no arguments: bash.exe alone is not a login
+    -- shell, so /etc/profile does not put /usr/bin on PATH.
+    return { args = my_default_prog }
   else
     return { args = { process_name } }
   end
