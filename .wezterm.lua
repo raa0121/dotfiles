@@ -101,7 +101,7 @@ function launch(pane)
   local process_name = pane:get_foreground_process_name()
   if process_name and basename(process_name) == "cmd.exe" then
     return cmd
-  elseif pane:get_domain_name() ~= "" or not process_name then
+  elseif pane:get_domain_name() ~= "local" or not process_name then
     return { domain = 'CurrentPaneDomain', cwd = '~' }
   else
     return { args = { process_name } }
