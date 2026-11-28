@@ -170,7 +170,9 @@ augroup vimrc
   autocmd FileType xml setlocal omnifunc=xmlcomplete#CompleteTags
   autocmd FileType cs setlocal omnifunc=OmniSharp#Complete
   autocmd FileType clojure setlocal omnifunc=neoclojure#complete#omni
-  autocmd FileType quickrun AnsiEsc
+  " AnsiEsc passes 'highlight' to :execute, and the "|:VertSplitNC" of
+  " Vim 9.2 in it ends the command (E492); the rest of AnsiEsc still works.
+  autocmd FileType quickrun silent! AnsiEsc
   autocmd BufNewFile,BufRead *.{md,mdwn,mkd,mkdn,mark*} setlocal filetype=markdown
   autocmd BufNewFile,BufRead *.gradle setlocal filetype=groovy
   autocmd BufNewFile,BufRead */Classes/*.{cpp,h,hpp} setlocal tags+=$HOME/ctags/cocos2dx.tags
