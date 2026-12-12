@@ -190,11 +190,6 @@ augroup vimrc
   autocmd FileType go setlocal noexpandtab tabstop=4 shiftwidth=4 softtabstop=4
   autocmd BufNewFile Gemfile Template Gemfile
   autocmd User DirvishEnter let b:dirvish.showhidden = 1
-  autocmd User lsp_buffer_enabled ++nested ++once call s:vista()
-  function s:vista() abort
-    call goda_pm#source(['vista.vim'])
-    Vista vim_lsp
-  endfunction
 augroup END
 
 

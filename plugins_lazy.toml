@@ -85,6 +85,7 @@ let g:vim_vue_plugin_config = {
 
 [[plugins]]
 repo = 'liuchengxu/vista.vim'
+on_cmd = 'Vista'
 hook_add = '''
 let g:vista_icon_indent = ["\Uf3100\Uf3102 ", "\Uf3101\Uf3102 "]
 let g:vista#renderer#icons = {
