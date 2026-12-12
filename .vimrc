@@ -146,7 +146,6 @@ nnoremap <silent> ,vr :tabnew ~/dotfiles/.vimrc<CR>:lcd<CR>
 nnoremap <silent> ,de :tabnew ~/dotfiles/dein.toml<CR>:lcd<CR>
 nnoremap <silent> ,dl :tabnew ~/dotfiles/dein_lazy.toml<CR>:lcd<CR>
 nnoremap <silent> ,ddc :tabnew ~/dotfiles/dein_ddc.toml<CR>:lcd<CR>
-nnoremap <silent> ,ddu :tabnew ~/dotfiles/dein_ddu.toml<CR>:lcd<CR>
 nnoremap <silent> ,so :so ~/.vimrc<CR>
 nnoremap <silent> ,cw :botrigiht cwindow<CR>
 nnoremap <Esc><Esc> <Cmd>:silent! nohlsearch<CR><ESC><Cmd>:silent! HierStop<CR><ESC>

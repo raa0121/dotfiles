@@ -39,7 +39,6 @@ func config(ctx context.Context, c *pm.ConfigArgs) (*pm.ConfigReturn, error) {
 	}{
 		{"$BASE_DIR/dein.toml", false},
 		{"$BASE_DIR/dein_lazy.toml", true},
-		{"$BASE_DIR/dein_ddu.toml", true},
 		{"$BASE_DIR/dein_ddc.toml", true},
 	} {
 		t, err := toml.Load(ctx, c.Host, f.path, pm.Plugin{"lazy": f.lazy})
@@ -82,7 +81,6 @@ func config(ctx context.Context, c *pm.ConfigArgs) (*pm.ConfigReturn, error) {
 		Ftplugins:  ftplugins,
 		Groups: map[string]pm.Plugin{
 			"ddc": {"on_source": "ddc.vim"},
-			"ddu": {"on_source": "ddu.vim"},
 		},
 		HooksFiles:    hooksFiles,
 		MultipleHooks: multipleHooks,
