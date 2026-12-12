@@ -98,6 +98,7 @@ let g:completion_engine = get(g:, 'completion_engine', 'goda-cmp')
 
 let s:pm_dir = '~/.cache/goda-pm'->expand()
 let g:goda_pm#config_dir = $BASE_DIR .. '/goda-pm-config'
+let g:goda#build_log = '~/.cache/goda/build.log'
 for s:plugin in ['Shougo/goda-pm.vim', 'Shougo/goda.vim', 'Shougo/goda-pm-ext-lazy.vim']
   let s:dir = s:pm_dir .. '/repos/github.com/' .. s:plugin
   if !(s:dir->isdirectory())
