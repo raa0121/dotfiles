@@ -93,9 +93,6 @@ filetype off
 
 let $BASE_DIR = '~/dotfiles'->expand()
 
-" 'ddc' or 'goda-cmp'。toml の if で使うので、変えたら state を作り直す必要がある
-let g:completion_engine = get(g:, 'completion_engine', 'goda-cmp')
-
 let s:pm_dir = '~/.cache/goda-pm'->expand()
 let g:goda_pm#config_dir = $BASE_DIR .. '/goda-pm-config'
 let g:goda#build_log = '~/.cache/goda/build.log'

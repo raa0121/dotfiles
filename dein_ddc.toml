@@ -1,21 +1,5 @@
 [[plugins]]
-repo = 'LumaKernel/ddc-file'
-group = 'ddc'
-
-[[plugins]]
-repo = 'Shougo/ddc.vim'
-if = "g:completion_engine ==# 'ddc'"
-rev = 'import-map'
-depends = 'denops.vim'
-on_event = ['InsertEnter', 'CursorHold']
-hooks_file = '$BASE_DIR/ddc.vim'
-hook_post_update = '''
-call ddc#set_static_import_path()
-'''
-
-[[plugins]]
 repo = 'Shougo/goda-cmp.vim'
-if = "g:completion_engine ==# 'goda-cmp'"
 depends = ['pum.vim', 'goda-cmp-ui-pum.vim', 'goda-cmp-ui-inline.vim']
 on_event = ['InsertEnter', 'CursorHold']
 on_func = 'goda_cmp#'
@@ -24,89 +8,12 @@ hook_post_update = 'call goda_cmp#build()'
 
 [[plugins]]
 repo = 'Shougo/goda-cmp-ui-pum.vim'
-if = "g:completion_engine ==# 'goda-cmp'"
 
 [[plugins]]
 repo = 'Shougo/goda-cmp-ui-inline.vim'
-if = "g:completion_engine ==# 'goda-cmp'"
 
 [[plugins]]
 repo = 'delphinus/goda-cmp-ext-fuzzy.vim'
-if = "g:completion_engine ==# 'goda-cmp'"
-
-[[plugins]]
-repo = 'Shougo/ddc-filter-matcher_head'
-group = 'ddc'
-
-[[plugins]]
-repo = 'Shougo/ddc-filter-matcher_length'
-group = 'ddc'
-
-[[plugins]]
-repo = 'Shougo/ddc-filter-sorter_head'
-group = 'ddc'
-
-[[plugins]]
-repo = 'Shougo/ddc-filter-sorter_rank'
-group = 'ddc'
-
-[[plugins]]
-repo = 'Shougo/ddc-source-around'
-group = 'ddc'
-
-[[plugins]]
-repo = 'Shougo/ddc-source-line'
-group = 'ddc'
-
-[[plugins]]
-repo = 'Shougo/ddc-source-cmdline'
-group = 'ddc'
-
-[[plugins]]
-repo = 'Shougo/ddc-source-cmdline_history'
-group = 'ddc'
-
-[[plugins]]
-repo = 'Shougo/ddc-source-input'
-group = 'ddc'
-
-[[plugins]]
-repo = 'Shougo/ddc-source-lsp'
-group = 'ddc'
-
-[[plugins]]
-repo = 'Shougo/ddc-source-vim'
-group = 'ddc'
-
-[[plugins]]
-repo = 'Shougo/ddc-ui-native'
-group = 'ddc'
-
-[[plugins]]
-repo = 'Shougo/ddc-ui-pum'
-depends = 'pum.vim'
-group = 'ddc'
-
-[[plugins]]
-repo = 'Shougo/ddc-ui-inline'
-group = 'ddc'
-
-[[plugins]]
-repo = 'Shougo/ddc-ui-none'
-group = 'ddc'
-
-[[plugins]]
-repo = 'Shougo/neco-vim'
-if = "g:completion_engine ==# 'ddc'"
-on_ft = ['vim', 'toml', 'markdown']
-depends = 'ddc'
-hook_source = '''
-call ddc#custom#patch_filetype(
-  \ ['vim'], 'sources', has('nvim') ?
-  \ ['necovim', 'around', 'deoppet', 'file'] :
-  \ ['necovim', 'around', 'neosnippet', 'file']
-  \ )
-'''
 
 [[plugins]]
 repo = 'Shougo/pum.vim'
@@ -126,29 +33,3 @@ call pum#set_option({
   \ 'use_setline': v:false,
   \ })
 '''
-
-[[plugins]]
-repo = 'matsui54/ddc-source-buffer'
-group = 'ddc'
-
-[[plugins]]
-repo = 'matsui54/denops-popup-preview.vim'
-group = 'ddc'
-hook_source = '''
-call popup_preview#enable()
-'''
-
-# [[plugins]]
-# repo = 'matsui54/denops-signature_help'
-# group = 'ddc.vim'
-# hook_source = '''
-# let g:signature_help_config = {
-#   \   'style': 'virtual',
-#   \ }
-# call signature_help#enable()
-# let g:lsp_signature_help_enabled = 0
-# '''
-
-[[plugins]]
-repo = 'tani/ddc-fuzzy'
-group = 'ddc'

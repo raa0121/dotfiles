@@ -77,11 +77,8 @@ func config(ctx context.Context, c *pm.ConfigArgs) (*pm.ConfigReturn, error) {
 	}
 
 	return &pm.ConfigReturn{
-		CheckFiles: checkFiles,
-		Ftplugins:  ftplugins,
-		Groups: map[string]pm.Plugin{
-			"ddc": {"on_source": "ddc.vim"},
-		},
+		CheckFiles:    checkFiles,
+		Ftplugins:     ftplugins,
 		HooksFiles:    hooksFiles,
 		MultipleHooks: multipleHooks,
 		Plugins:       lazyResult.Plugins,
