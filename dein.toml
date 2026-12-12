@@ -27,7 +27,7 @@ depends = ['neosnippet.vim']
 
 [[plugins]]
 repo = 'Shougo/vimproc.vim'
-build = 'make'
+extAttrs.installerBuild = 'make'
 
 [[plugins]]
 repo = 'aklt/plantuml-syntax'
