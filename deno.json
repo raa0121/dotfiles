@@ -1,7 +1,0 @@
-{
-  "imports": {
-    "@shougo/ddt-vim": "jsr:@shougo/ddt-vim@~1.2.0",
-    "@std/fs": "jsr:@std/fs@~1.0.19",
-    "@denops/std": "jsr:@denops/std@~7.6.0"
-  }
-}
