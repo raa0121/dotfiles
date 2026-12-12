@@ -296,3 +296,13 @@ hook_add = '''
 let g:goda_voicevox#follow = 1
 let g:goda_voicevox#dir = '~/build/voicevox_core'
 '''
+
+[[plugins]]
+repo = 'raa0121/goda-voisona-talk.vim'
+hook_post_update = 'call goda_voisona_talk#build()'
+on_cmd = ['GodaVoisonaTalkSpeak', 'GodaVoisonaTalkSpeakBuffer', 'GodaVoisonaTalkStop', 'GodaVoisonaTalkSave', 'GodaVoisonaTalkSpeaker', 'GodaVoisonaTalkBuild']
+on_map = {nx = '<Plug>(goda-voisona-talk-speak)', n = ['<Plug>(goda-voisona-talk-speak-buffer)', '<Plug>(goda-voisona-talk-stop)']}
+hook_add = '''
+let g:goda_voisona_talk#follow = 1
+let g:goda_voisona_talk#url = 'http://127.0.0.1:32767'
+'''
