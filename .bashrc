@@ -8,6 +8,7 @@ alias ls='ls --color=auto'
 alias ll='ls -la'
 alias la='ls -a'
 alias eng='LANG=C LANGUAGE=C LC_ALL=C'
+alias daemons='~/dotfiles/daemons/daemons'
 set meta-flag on
 set convert-meta off
 set output-meta on

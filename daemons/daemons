@@ -1,0 +1,172 @@
+#!/bin/bash
+# daemons: keep this machine's resident processes running under goreman,
+# inside the WezTerm "mux" unix domain, where closing the window detaches the
+# pane instead of killing it.
+#
+#   daemons [-C dir] open       show the goreman pane, starting goreman if it is
+#                               not running. Inside WezTerm it becomes a tab of
+#                               the current window; outside, a window of its own
+#   daemons [-C dir] check      goreman status, then the URLs listed in health
+#   daemons [-C dir] <cmd> ...  goreman run <cmd> ...: status, stop-all,
+#                               start/stop/restart <proc>, restart-all, list
+#
+# goreman uses the Procfile, .env, .goreman and health of <dir>. The default,
+# $DAEMONS_CONFIG or ~/.config/daemons, holds the machine's own resident
+# processes, out of the repository. Each <dir> needs its own RPC port in
+# .goreman.
+set -euo pipefail
+
+# A pane spawned by the mux server inherits only the Windows PATH, which does
+# not contain the msys tools.
+PATH=/usr/bin:$PATH
+
+self=$(readlink -f "$0")
+script_dir=$(dirname "$self")
+config_dir=${DAEMONS_CONFIG:-$HOME/.config/daemons}
+bash_exe=$(cygpath -m /usr/bin/bash.exe)
+PATH=$(cygpath -u "$USERPROFILE")/go/bin:$PATH
+
+die() {
+  echo "daemons: $*" >&2
+  exit 1
+}
+
+usage() {
+  awk 'NR == 1 { next } !/^#/ { exit } { sub(/^# ?/, ""); print }' "$self"
+}
+
+find_wezterm() {
+  if [[ -n ${WEZTERM:-} ]]; then
+    echo "$WEZTERM"
+  elif [[ -n ${WEZTERM_EXECUTABLE:-} ]]; then
+    # WEZTERM_EXECUTABLE is wezterm-gui.exe or wezterm-mux-server.exe, which
+    # have no cli subcommand.
+    echo "$(dirname "$(cygpath -u "$WEZTERM_EXECUTABLE")")/wezterm.exe"
+  elif command -v wezterm >/dev/null; then
+    command -v wezterm
+  else
+    die 'wezterm not found: put it on PATH or set WEZTERM'
+  fi
+}
+
+# goreman finds the RPC port of a directory in its .goreman, if any.
+is_running() {
+  (cd "$1" && goreman run status >/dev/null 2>&1)
+}
+
+# The goreman pane is found again by the title of its tab.
+tab_title() {
+  if [[ $1 == "$(cd "$config_dir" && pwd)" ]]; then
+    echo daemons
+  else
+    echo "daemons:$(basename "$1")"
+  fi
+}
+
+# Reads `wezterm cli list --format json`, whose objects have one field per line
+# with pane_id before tab_title.
+pane_of_tab() {
+  awk -v want="\"tab_title\": \"$1\"," '
+    /"pane_id":/ { gsub(/[^0-9]/, ""); p = $0 }
+    index($0, want) { print p; exit }'
+}
+
+serve() {
+  cd "$1"
+  if [[ -n ${WEZTERM_PANE:-} ]]; then
+    "$(find_wezterm)" cli set-tab-title "$2" || true
+  fi
+  # goreman runs the Procfile lines with cmd.exe: a mixed path (C:/...) is
+  # one that both bash and native programs accept.
+  DAEMONS_DIR=$(cygpath -m "$script_dir")
+  export DAEMONS_DIR
+  exec goreman start
+}
+
+spawn_args() {
+  printf '%s\0' "$bash_exe" "$(cygpath -m "$self")" serve "$(cygpath -m "$1")" "$(tab_title "$1")"
+}
+
+open_window() {
+  local wezterm=$1 dir=$2
+  if is_running "$dir"; then
+    exec "$wezterm" connect mux
+  fi
+  local args
+  mapfile -d '' args < <(spawn_args "$dir")
+  exec "$wezterm" start --domain mux --cwd "$(cygpath -w "$dir")" -- "${args[@]}"
+}
+
+open_tab() {
+  local wezterm=$1 dir=$2 title pane i
+  title=$(tab_title "$dir")
+  if ! is_running "$dir"; then
+    local args
+    mapfile -d '' args < <(spawn_args "$dir")
+    "$wezterm" cli spawn --domain-name mux --cwd "$(cygpath -w "$dir")" -- "${args[@]}" >/dev/null
+    return
+  fi
+
+  # The CLI has no command to attach a domain, but a running GUI attaches a
+  # domain before it spawns into it, and puts the domain's tabs in the window
+  # it spawns into. `wezterm connect` would start another GUI process instead.
+  "$wezterm" cli spawn --domain-name mux -- "$bash_exe" -c exit >/dev/null
+
+  for i in {1..20}; do
+    pane=$("$wezterm" cli list --format json | pane_of_tab "$title")
+    [[ -n $pane ]] && break
+    sleep 0.25
+  done
+  [[ -n $pane ]] || die "goreman of $dir is running, but no tab is titled $title"
+  "$wezterm" cli activate-pane --pane-id "$pane"
+}
+
+open() {
+  local wezterm
+  wezterm=$(find_wezterm)
+  if [[ -n ${WEZTERM_PANE:-} ]]; then
+    open_tab "$wezterm" "$1"
+  else
+    open_window "$wezterm" "$1"
+  fi
+}
+
+check() {
+  local name url code
+  cd "$1"
+  goreman run status || true
+  [[ -f health ]] || return 0
+  echo
+  while read -r name url; do
+    [[ -z $name || $name == \#* ]] && continue
+    code=$(curl -s --noproxy '*' --max-time 5 -o /dev/null -w '%{http_code}' "$url") || true
+    printf '%-20s HTTP %s  %s\n' "$name" "$code" "$url"
+  done <health
+}
+
+dir=$config_dir
+if [[ ${1:-} == -C ]]; then
+  [[ -n ${2:-} ]] || die '-C needs a directory'
+  dir=$2
+  shift 2
+fi
+
+case ${1:-} in
+  '' | -h | --help | help)
+    usage
+    exit
+    ;;
+  serve) serve "$2" "$3" ;;
+esac
+
+[[ -d $dir ]] || die "no such directory: $dir"
+dir=$(cd "$dir" && pwd)
+
+case $1 in
+  open) open "$dir" ;;
+  check) check "$dir" ;;
+  *)
+    cd "$dir"
+    exec goreman run "$@"
+    ;;
+esac

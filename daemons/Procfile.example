@@ -1,0 +1,10 @@
+# Copy to ~/.config/daemons/Procfile and edit for this machine.
+#
+# goreman runs each line with `cmd /c`, after turning $NAME into %NAME%.
+# $DAEMONS_DIR is this directory, as a Windows path with forward slashes, so
+# that both bash and native programs can open it.
+
+voisona-proxy: bash $DAEMONS_DIR/run-caddy.sh D:/voisona-proxy
+file-proxy: bash $DAEMONS_DIR/run-caddy.sh D:/files-proxy D:/voisona-proxy/caddy.exe
+claude-muse-bridge: cd /d D:\claude-muse-bridge && deno run --allow-run --allow-read --allow-env --allow-net server.ts
+voisona-tts-bridge: python $DAEMONS_DIR/voisona-tts-bridge.py
