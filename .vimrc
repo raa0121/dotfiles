@@ -154,7 +154,7 @@ map g/ <Plug>(incsearch-stay)
 
 let g:monster#completion#rcodetools#backend = 'async_rct_complete'
 
-let g:neosnippet#snippets_directory = '~/.vim/snippet,~/.cache/dein/honza/vim-snippets/snippets'
+let g:neosnippet#snippets_directory = '~/.vim/snippet,~/.cache/goda-pm/repos/github.com/honza/vim-snippets/snippets'
 
 let g:OmniSharp_server_type = 'roslyn'
 
@@ -192,7 +192,7 @@ augroup vimrc
   autocmd User DirvishEnter let b:dirvish.showhidden = 1
   autocmd User lsp_buffer_enabled ++nested ++once call s:vista()
   function s:vista() abort
-    call dein#source('vista.vim')
+    call goda_pm#source(['vista.vim'])
     Vista vim_lsp
   endfunction
 augroup END
