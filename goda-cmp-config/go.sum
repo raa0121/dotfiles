@@ -10,3 +10,5 @@ github.com/Shougo/goda-cmp.vim v0.10.5 h1:Vb7CWp+3F+JbRsRdEfwSLY1CU9mO7t+MNVbm3V
 github.com/Shougo/goda-cmp.vim v0.10.5/go.mod h1:IgCJqFqO/9i7fwz+Y9CUu4PM+n9eeXNO5sGjUTPdQ1k=
 github.com/Shougo/goda.vim v0.18.0 h1:9zQ5YJcjlIdXHqZhtbhLiUAMhSy6oSZlNU8ea2AqwyI=
 github.com/Shougo/goda.vim v0.18.0/go.mod h1:ohGPksso9XrqpdVRLS3TzoUtz2x3yMT8x+x+MnMpbM8=
+github.com/delphinus/goda-cmp-ext-fuzzy.vim v0.1.0 h1:Bsj3IOFuBuKAghAr0sAmBDkSVQs2QpblmhYQDtfrTrs=
+github.com/delphinus/goda-cmp-ext-fuzzy.vim v0.1.0/go.mod h1:zLJ0F3Ut0dCdMWw35N2lT0FeFX5IRwc/WnEqVbvvh98=

@@ -31,6 +31,10 @@ repo = 'Shougo/goda-cmp-ui-inline.vim'
 if = "g:completion_engine ==# 'goda-cmp'"
 
 [[plugins]]
+repo = 'delphinus/goda-cmp-ext-fuzzy.vim'
+if = "g:completion_engine ==# 'goda-cmp'"
+
+[[plugins]]
 repo = 'Shougo/ddc-filter-matcher_head'
 group = 'ddc'
 

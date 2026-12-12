@@ -62,11 +62,12 @@ func configure(b *cmp.Builder) {
 				IgnoreCase: new(true),
 				// ddc.vim's default; goda-cmp's is 1.
 				MinAutoCompleteLength: new(2),
-				Matchers:              []string{"matcherhead"},
-				Sorters:               []string{"sorterrank"},
+				Matchers:              []string{"matcherfuzzy"},
+				Sorters:               []string{"sorterfuzzy"},
 				Timeout:               new(1000),
 			},
-			"around": {Mark: "A"},
+			// around gathers the word being typed too.
+			"around": {Mark: "A", Matchers: []string{"matcherfuzzy", "matchernottyped"}},
 			"cmdline": {
 				IsVolatile:             new(true),
 				Mark:                   "cmdline",
@@ -92,7 +93,7 @@ func configure(b *cmp.Builder) {
 			"deno":  denoOption,
 			"vim":   {Mark: "vim", IsVolatile: new(true)},
 		},
-		PostFilters: []string{"sorterhead"},
+		PostFilters: []string{"sorterglobal"},
 	})
 
 	b.PatchFiletypes([]string{"html", "css"}, cmp.Config{

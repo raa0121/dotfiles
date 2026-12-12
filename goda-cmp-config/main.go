@@ -1,11 +1,8 @@
 package main
 
 import (
-	"github.com/Shougo/goda-cmp-ext/ext/filter/matcherhead"
 	"github.com/Shougo/goda-cmp-ext/ext/filter/matcherlength"
 	"github.com/Shougo/goda-cmp-ext/ext/filter/sortercmdlinehistory"
-	"github.com/Shougo/goda-cmp-ext/ext/filter/sorterhead"
-	"github.com/Shougo/goda-cmp-ext/ext/filter/sorterrank"
 	"github.com/Shougo/goda-cmp-ext/ext/filter/sortertext"
 	"github.com/Shougo/goda-cmp-ext/ext/source/around"
 	"github.com/Shougo/goda-cmp-ext/ext/source/cmdline"
@@ -18,6 +15,10 @@ import (
 	"github.com/Shougo/goda-cmp-ui-inline.vim/ext/ui/inline"
 	"github.com/Shougo/goda-cmp-ui-pum.vim/ext/ui/pum"
 	"github.com/Shougo/goda-cmp.vim/cmp"
+	"github.com/delphinus/goda-cmp-ext-fuzzy.vim/ext/filter/matcherfuzzy"
+	"github.com/delphinus/goda-cmp-ext-fuzzy.vim/ext/filter/matchernottyped"
+	"github.com/delphinus/goda-cmp-ext-fuzzy.vim/ext/filter/sorterfuzzy"
+	"github.com/delphinus/goda-cmp-ext-fuzzy.vim/ext/filter/sorterglobal"
 )
 
 func main() {
@@ -36,10 +37,12 @@ func main() {
 	b.AddSource(lsp.New(goplsParams()))
 	b.AddSource(lsp.New(denoParams()))
 
-	b.AddFilter(matcherhead.New(matcherhead.Params{}))
+	b.AddFilter(matcherfuzzy.New())
+	b.AddFilter(matchernottyped.New())
 	b.AddFilter(matcherlength.New())
-	b.AddFilter(sorterrank.New())
-	b.AddFilter(sorterhead.New())
+	b.AddFilter(sorterfuzzy.New())
+	// The items of the servers come before the words that match about as well.
+	b.AddFilter(sorterglobal.New(map[string]int{"gopls": 50, "deno": 50}))
 	b.AddFilter(sortertext.New())
 	b.AddFilter(sortercmdlinehistory.New(sortercmdlinehistory.Params{}))
 
