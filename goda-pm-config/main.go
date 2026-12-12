@@ -37,9 +37,9 @@ func config(ctx context.Context, c *pm.ConfigArgs) (*pm.ConfigReturn, error) {
 		path string
 		lazy bool
 	}{
-		{"$BASE_DIR/dein.toml", false},
-		{"$BASE_DIR/dein_lazy.toml", true},
-		{"$BASE_DIR/dein_ddc.toml", true},
+		{"$BASE_DIR/plugins.toml", false},
+		{"$BASE_DIR/plugins_lazy.toml", true},
+		{"$BASE_DIR/plugins_cmp.toml", true},
 	} {
 		t, err := toml.Load(ctx, c.Host, f.path, pm.Plugin{"lazy": f.lazy})
 		if err != nil {
