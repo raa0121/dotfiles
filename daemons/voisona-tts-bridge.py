@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""VoiSona TTS bridge for the Muse Gadget (FNK0104B).
+r"""VoiSona TTS bridge for the Muse Gadget (FNK0104B).
 
 Runs next to VoiSona Talk. The gadget's patched firmware POSTs
 reply text here; this bridge synthesizes it with VoiSona Talk (voice:
@@ -18,7 +18,7 @@ Environment:
                   (default http://127.0.0.1:32767/api/talk/v1, the local
                   Caddy proxy that adds the Authorization header)
     BRIDGE_PORT   listen port (default 8791)
-    FFMPEG        ffmpeg executable (default C:\msys64\mingw64\bin\ffmpeg)
+    FFMPEG        ffmpeg executable (default C:\msys64\ucrt64\bin\ffmpeg)
 
 Requires: Python 3.10+, ffmpeg with libmp3lame, VoiSona Talk running with
 its REST API enabled.
@@ -37,7 +37,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 API_BASE = os.environ.get("VOISONA_API", "http://127.0.0.1:32767/api/talk/v1")
 PORT = int(os.environ.get("BRIDGE_PORT", "8791"))
-FFMPEG = os.environ.get("FFMPEG", "C:\\msys64\\mingw64\\bin\\ffmpeg")
+FFMPEG = os.environ.get("FFMPEG", "C:\\msys64\\ucrt64\\bin\\ffmpeg")
 MAX_TEXT_CHARS = 1000          # gadget sends at most ~1023 bytes anyway
 CHUNK_LIMIT = 450              # VoiSona API limit is 500 chars per request
 GLOBAL_PARAMETERS = {

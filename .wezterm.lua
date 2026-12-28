@@ -16,7 +16,7 @@ local my_default_prog = {"bash", "-i", "-l"}
 if wezterm.target_triple == 'x86_64-pc-windows-msvc' then
   my_default_prog = {"C:\\msys64\\usr\\bin\\bash.exe", "-i", "-l"}
   envs = {
-    MSYSTEM = "MINGW64"
+    MSYSTEM = "UCRT64"
   }
 end
 

@@ -181,7 +181,7 @@ augroup vimrc
   autocmd FileType cpp call s:cpp_my_settings()
   function! s:cpp_my_settings() abort
     if has('win32')
-      setlocal path+=.,C:\msys64\mingw64\include
+      setlocal path+=.,C:\msys64\ucrt64\include
     else
       setlocal path+=.
     endif
